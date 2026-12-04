@@ -4,6 +4,8 @@ import Pricing from "./sections/Pricing";
 import PrivacyPolicy from "./sections/PrivacyPolicy";
 import Disclaimer from "./sections/Disclaimer";
 import Terms from "./sections/Terms";
+import Documents from "./sections/Documents";
+import { useAuth } from "../../auth/useAuth";
 import "./ResourcesPage.css";
 
 
@@ -190,6 +192,7 @@ const cards: ResourceCard[] = [
 
 
 export default function ResourcesPage() {
+  const { session } = useAuth();
   const [modal, setModal] = useState<ModalName | null>(null);
   const closeModal = () => setModal(null);
 
@@ -293,6 +296,9 @@ export default function ResourcesPage() {
         </p>
         <Leaf className="res-cta__leaf" />
       </section>
+
+      {/* Downloads uploaded by the admin */}
+      {session && <Documents token={session.token} />}
 
       {/* Modals */}
       {modal === "privacy" && (
