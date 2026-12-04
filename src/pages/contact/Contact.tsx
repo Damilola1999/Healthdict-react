@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode, type SVGProps } from 'react'
-import './contact.css'
+import './Contact.css'
 import { contactApi } from '../../services/api'
 
 const HERO_IMAGE = 'https://i.pinimg.com/1200x/84/b1/3b/84b13bc41234eb3eca0f0e85b54f089d.jpg'
