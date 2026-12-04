@@ -14,14 +14,12 @@ import {
   Salad,
   Scale,
   Send,
-  ShieldCheck,
   Stethoscope,
-  User,
   Users,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
-import Logo from "./Logo";
+import Logo from "../../components/Logo";
 import "./HomePage.css";
 
 /* Set these to your own image paths (e.g. "/images/sarah.jpg") when ready.
@@ -45,17 +43,10 @@ function Photo({ src, alt, className = "" }: { src: string; alt: string; classNa
 /* ---------- Data ---------- */
 
 const SERVICES: { icon: ReactNode; title: string; text: string }[] = [
-  { icon: <Scale />, title: "Weight Management", text: "Reach and maintain a healthy weight with sustainable nutrition strategies." },
-  { icon: <Stethoscope />, title: "Medical Nutrition Therapy", text: "Support for chronic conditions such as diabetes, hypertension, PCOS and more." },
-  { icon: <Salad />, title: "Healthy Meal Planning", text: "Simple, flexible meal plans that fit your lifestyle and taste preferences." },
+  { icon: <Scale />, title: "Weight Management", text: "Reach and maintain a healthy weight with sustainable nutrition and lifestyle strategies." },
+  { icon: <Stethoscope />, title: "Medical Nutrition Therapy", text: "Support for health conditions such as diabetes, hypertension and many more." },
+  { icon: <Salad />, title: "Healthy Meal Planning", text: "Simple and flexible …...." },
   { icon: <Apple />, title: "Nutrition Education", text: "Build lifelong healthy habits with practical tools and resources." },
-];
-
-const PILLARS: { icon: ReactNode; label: string }[] = [
-  { icon: <ShieldCheck />, label: "Evidence-based approach" },
-  { icon: <User />, label: "Individualized care" },
-  { icon: <Leaf />, label: "Sustainable lifestyle changes" },
-  { icon: <Heart />, label: "Ongoing support" },
 ];
 
 const NAV_FOOTER = ["Home", "About", "Services", "Testimonials", "Contact"];
@@ -102,12 +93,17 @@ function Hero() {
         <div className="hero__copy">
           <p className="eyebrow">Personalized Nutrition &nbsp;•&nbsp; Lasting Results</p>
           <h1>
-            Healthy Food
-            <span>Better Living</span>
+            Welcome to a 
+            <span>Healthier Perspective!</span>
           </h1>
           <p className="hero__lead">
-            I help you build healthy eating habits, achieve your wellness goals and feel your best
-            with personalized nutrition plans, expert guidance and ongoing support.
+        
+
+Good health is more than what is on your plate. It is how you nourish your body, care for your mind, understand your choices and show up for yourself every day.
+
+Here, we bring nutrition, health and wellness closer to real life. From the science behind what you eat to the little lifestyle choices that shape how you feel, we turn information into practical knowledge you can actually use.
+
+No confusing health jargon. No impossible wellness standards. Just meaningful insights, evidence-informed guidance and fresh perspectives to help you live better.
           </p>
 
           <Link to="/book-appointment" className="btn btn--solid btn--lg">
@@ -178,17 +174,19 @@ function WhyChoose() {
           Expert Care. <span className="green">Real Results.</span>
         </h2>
         <p className="muted">
-          With a passion for health and wellness, I provide personalized nutrition support to help you
-          feel better, boost your energy and achieve your goals — one healthy choice at a time.
+         Have you ever wondered whether your everyday food choices are truly nourishing you? Why some health habits work while others don't? Or how small lifestyle adjustments can make a meaningful difference to your overall well-being?
+You're in the right place.
+We believe that living well shouldn't feel complicated, 
+expensive or out of reach. That's why we're here to break down nutrition,
+ explore health conversations that matter, 
+ challenge common wellness misconceptions
+  and share practical ideas that fit into everyday life.
+Whether you're looking to eat smarter,
+ understand your body better, build healthier habits or simply become more intentional about your well-being,
+  there's something here for you.
+
+So, take a look around, stay curious and make yourself at home.
         </p>
-        <ul className="pillars">
-          {PILLARS.map((p) => (
-            <li key={p.label}>
-              {p.icon}
-              <span>{p.label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <aside className="quote-card">

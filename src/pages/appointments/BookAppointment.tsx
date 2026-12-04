@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
+// import { Link } from "react-router-dom"; // used by the hidden payment button
 import {
   ArrowRight, CalendarCheck, CalendarDays, HeartHandshake, Leaf, Mail,
   MessageSquare, Phone, Salad, ShieldCheck, UserRound,
 } from "lucide-react";
-import Calendar from "./Calendar";
-import { appointmentsApi, type AppointmentPayload } from "./services/api";
+import Calendar from "../../components/Calendar";
+import { appointmentsApi, type AppointmentPayload } from "../../services/api";
 import "./BookAppointment.css";
 
 const HERO_IMAGE = "https://i.pinimg.com/1200x/3c/d1/0b/3cd10b261edab32b4b21f18be6ac2bac.jpg";
@@ -250,6 +251,15 @@ export default function BookAppointment() {
           <button type="submit" className="confirm">
             <CalendarCheck size={18} /> Confirm Appointment <ArrowRight size={18} />
           </button>
+          {/* Payment button hidden for now
+          <Link
+            to="/payment"
+            state={{ name: form.name, email: form.email }}
+            className="btn btn--outline"
+          >
+            Pay for your consultation
+          </Link>
+          */}
           <p className="form__note">
             <ShieldCheck size={13} /> You'll receive a confirmation by email or WhatsApp.
           </p>

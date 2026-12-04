@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Pricing from "./Pricing";
-import PrivacyPolicy from "./PrivacyPolicy";
-import Disclaimer from "./Disclaimer";
-import Terms from "./Terms";
-import "./Resourcepage.css";
+import Pricing from "./sections/Pricing";
+import PrivacyPolicy from "./sections/PrivacyPolicy";
+import Disclaimer from "./sections/Disclaimer";
+import Terms from "./sections/Terms";
+import "./ResourcesPage.css";
 
 
 const HERO_IMAGE =
@@ -217,8 +217,7 @@ export default function ResourcesPage() {
             <span>for a Healthier You</span>
           </h1>
           <p className="res-hero__text">
-            Explore our collection of meal guides, food lists, nutrition
-            checklists and more. These resources are designed to support your
+            These resources are designed to support your
             journey to better health and lasting wellness.
           </p>
           <p className="res-script res-hero__script">

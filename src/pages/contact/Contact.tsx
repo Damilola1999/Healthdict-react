@@ -1,15 +1,16 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode, type SVGProps } from 'react'
 import './contact.css'
+import { contactApi } from '../../services/api'
 
 const HERO_IMAGE = 'https://i.pinimg.com/1200x/84/b1/3b/84b13bc41234eb3eca0f0e85b54f089d.jpg'
 
 const BUSINESS = {
     name: 'Healthdict by Hannah',
-  phone: '+234 807 123 4567',
-  phoneHref: 'tel:+2348071234567',
-  whatsappHref: 'https://wa.me/2348071234567',
-  email: 'hello@nourishbyhannah.com',
-  addressLine1: '12 Wellness Street, Lekki Phase 1,',
+  phone: '08083634218',
+  phoneHref: 'tel:+23408083634218',
+  whatsappHref: 'https://wa.me/23408083634218',
+  email: 'healthdictonline@gmail.com',
+  addressLine1: 'Remote',
   addressLine2: 'Lagos, Nigeria',
   lat: 6.4474,
   lng: 3.4723,
@@ -262,20 +263,30 @@ function ContactForm() {
             if (status === 'sent' || status === 'error') setStatus('idle')
     }
 
-    const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        const found = validate(values)
-        setErrors(found)
-        if(Object.keys(found).length > 0) return
-        setStatus('sending')
-        try {
-            await new Promise((resolve) => setTimeout(resolve, 900))
-            setValues(EMPTY)
-            setStatus('sent')
-        } catch {
-            setStatus('error')
-        }
-    }
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault()
+  const found = validate(values)
+  setErrors(found)
+  if (Object.keys(found).length > 0) return
+  setStatus('sending')
+  try {
+    // DELETE this line:
+    // await new Promise((resolve) => setTimeout(resolve, 900))
+
+    // ADD the pasted code here:
+    await contactApi.submit({
+      name: values.fullName,
+      email: values.email,
+      phone: values.phone,
+      message: `Service: ${values.service}\n\n${values.message}`,
+    })
+
+    setValues(EMPTY)
+    setStatus('sent')
+  } catch {
+    setStatus('error')
+  }
+}
 
     const field = (name: keyof Fields) => ({
     id: name,

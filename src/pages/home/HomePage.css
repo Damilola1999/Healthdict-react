@@ -14,9 +14,13 @@
   object-fit: contain; object-position: center;
   background: var(--green-100); border-radius: 0 16px 16px 0;
 }
-.hero__script {
-  position: absolute; left: 10%; top: 22%; font-size: 26px; transform: rotate(-12deg);
-  color: var(--green-900); text-shadow: 0 1px 3px rgba(20, 71, 43, 0.55);
+/* Two classes so this beats the global .script green from other stylesheets */
+.script.hero__script {
+  position: absolute; left: 0%; top: 22%; font-size: 26px; transform: rotate(-12deg);
+  color: #000; text-shadow: none;
+  /* Sit above the photo and keep the words readable where they overlap it */
+  z-index: 2; padding: 4px 8px; border-radius: 8px;
+  background: rgba(251, 250, 243, 0.92);
 }
 
 /* Sections */
@@ -50,10 +54,6 @@
 .why__body { padding: 40px 0; }
 .why__body h2 { font-size: 30px; margin: 4px 0 14px; color: var(--green-900); }
 .why__body .muted { font-size: 14px; max-width: 460px; }
-.pillars { display: flex; margin-top: 26px; }
-.pillars li { flex: 1; display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 12px; padding: 0 12px; }
-.pillars li + li { border-left: 1px solid #c9d6ae; }
-.pillars svg { width: 30px; height: 30px; color: var(--green-700); }
 .quote-card {
   position: relative; background: #dfe9c8; border-radius: 16px; padding: 26px; overflow: hidden;
 }
@@ -104,12 +104,43 @@
 @media (max-width: 560px) {
   .section__head { flex-direction: column; align-items: flex-start; }
   .grid--4 { grid-template-columns: 1fr; }
-  .pillars { flex-wrap: wrap; row-gap: 16px; }
-  .pillars li { flex-basis: 50%; }
   .hero__perks li + li { border: 0; padding: 0; }
   .footer__grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* Dramatic entrance for the hero script, then a gentle float and a heartbeat */
+@keyframes heroScriptIn {
+  0% { opacity: 0; transform: translateY(60px) scale(0.6) rotate(-14deg); filter: blur(8px); }
+  60% { opacity: 1; transform: translateY(-10px) scale(1.12) rotate(-1deg); filter: blur(0); }
+  80% { transform: translateY(4px) scale(0.97) rotate(-2deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(-2deg); filter: blur(0); }
+}
+@keyframes heroScriptFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+@keyframes heroHeartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.35); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+  60% { transform: scale(1); }
+}
+.script.hero__script {
+  animation:
+    heroScriptIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both,
+    heroScriptFloat 4s ease-in-out 1.1s infinite;
+}
+.hero__script svg {
+  display: inline-block;
+  vertical-align: middle;
+  animation: heroHeartbeat 1.6s ease-in-out 1.6s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .script.hero__script,
+  .hero__script svg { animation: none; }
 }

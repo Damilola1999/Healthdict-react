@@ -89,7 +89,6 @@ button { font: inherit; cursor: pointer; }
   .nav--open a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   .nav--open .btn { width: 100%; justify-content: center; margin-top: 10px; }
   .header__burger { display: grid; place-items: center; margin-left: auto; }
-  .header__cta { display: none; }
   .header__inner .icon-btn:not(.header__burger) { display: none; }
   .icon-btn { margin-left: 0; }
 }

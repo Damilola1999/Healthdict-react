@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Healthdict
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite website for Nourish by Hannah (nutrition plans, appointments, contact and resources).
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # type-check and build to dist/
+npm run lint     # run oxlint
+npm run deploy   # build and publish dist/ with gh-pages
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Project structure
+
+```
+public/                       Static files served as-is (favicon)
+src/
+├── main.tsx                  App entry point (router + mount)
+├── App.tsx                   Route definitions
+├── index.css                 Global styles and fonts
+├── components/               Shared UI used across pages
+│   ├── Navbar.tsx
+│   ├── Logo.tsx
+│   └── Calendar.tsx
+├── pages/                    One folder per route; each owns its styles
+│   ├── home/                 "/"  (and unknown routes)
+│   ├── appointments/         "/book-appointment"
+│   ├── contact/              "/contact"
+│   └── resources/            "/resources"
+│       └── sections/         Pricing, Terms, Privacy Policy, Disclaimer
+├── services/
+│   └── api.ts                Backend API client
+└── assets/                   Images and SVGs imported by components
+```
+
+### Conventions
+
+- **Components** that are reused go in `components/`. Anything specific to one page stays in that page's folder.
+- **Styles** sit next to the component that uses them (`HomePage.tsx` + `HomePage.css`).
+- **Routes** are declared only in `App.tsx`.
+- **API calls** go through `services/api.ts`, not directly from components.

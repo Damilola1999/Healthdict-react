@@ -7,7 +7,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
       <span className="logo__text">
         <span className="logo__name">Healthdict</span>
         <span className="logo__by">by Hannah</span>
-        <span className="logo__tag">Better Food &nbsp;•&nbsp; Healthier You</span>
+        <span className="logo__tag">Healthier food &nbsp;•&nbsp; Healthier You</span>
       </span>
     </a>
   );

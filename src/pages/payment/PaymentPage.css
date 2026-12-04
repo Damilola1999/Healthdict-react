@@ -1,0 +1,47 @@
+.payment {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+}
+
+.payment__card {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 14px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #d8e2da;
+  border-radius: 14px;
+}
+
+.payment__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--green-900);
+  margin: 0;
+}
+
+.payment__field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--green-900);
+}
+
+.payment__field input,
+.payment__field select {
+  padding: 11px 12px;
+  border: 1px solid #b9c8bd;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+.payment__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
